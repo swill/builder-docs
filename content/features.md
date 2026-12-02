@@ -119,6 +119,23 @@ There are currently 4 different stabilizer cutouts which you can choose from.
 </style>
 
 
+## Separate Stabilizers
+
+<div><div style="float:left;">![stab_separate][stab_separate]</div><div>The Cherry + Costar and Cherry Only stabilizer cutouts are normally joined to the switch cutout by a channel, so the stabilizer and the switch are one opening.  Turn on <b>Separate Stabilizers</b> to cut each stabilizer housing on its own instead, leaving plate material between the stabilizer and the switch.  The Costar and Alps cutouts are always separate, so this option is only shown for the two Cherry cutouts.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
+
+The material left between the switch and the stabilizer is thin: about 1.5mm next to the Classic MX cutout, and about 0.7mm next to the wider sides of the MX + Alps and MX Openable cutouts (for a 2u key), so check that your fabricator can cut it in your plate material.
+
+This option can also be set in the [Plate Layout](#plate-layout) by adding `{"connected-stabs": false}` as the first item in the layout.
+
+[stab_separate]: /images/features/stab_separate.png "Separate Cherry stabilizers"
+<style type="text/css">
+  img[alt=stab_separate] {
+    width: 150px;
+    padding-right:5px;
+  }
+</style>
+
+
 
 ## Case Type
 
@@ -199,6 +216,8 @@ Currently there are four types of polygons which can be added or removed from th
 
 * **Circle**<div><div style="float:left;">![custom_polygon_circle][custom_polygon_circle]</div><div>Defines a circle with a `diameter` which is placed at each of the `circle centers` locations, according to the `relative to` points.  If more than one `relative to` point is specified the set of shapes is duplicated at each `relative to` location.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
 
+* **Circle as a Regular Polygon**<div><div style="float:left;">![custom_polygon_regular][custom_polygon_regular]</div><div>A circle can also be drawn as a regular polygon, such as a hexagon for a nut or a standoff.  Set `sides` to the number of sides (3 or more, eg: `6` for a hexagon) and the polygon is drawn with its corners on the circle, so the `diameter` is the distance across the corners.  The distance across the flats is `diameter × cos(180° / sides)`, so a hexagon that is 10mm across the flats needs a diameter of 11.547mm.  One side is flat at the bottom; set `angle` to turn the polygon clockwise by that many degrees.  Leave `sides` empty for a circle.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
+
 * **Superellipse**<div><div style="float:left;">![custom_polygon_superellipse][custom_polygon_superellipse]</div><div>Defines a superellipse with a concave `radius` which is placed at each of the `superellipse centers` locations, according to the `relative to` points.  If more than one `relative to` point is specified the set of shapes is duplicated at each `relative to` location.  A superellipse is primarily used to set custom rounded corners on both concave or convex rectangular corners.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
 
 * **Rectangle**<div><div style="float:left;">![custom_polygon_rectangle][custom_polygon_rectangle]</div><div>Defines a rectangle with a `width` and `height` which is placed at each of the `rectangle centers` locations, according to the `relative to` points.  If more than one `relative to` point is specified the set of shapes is duplicated at each `relative to` location.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
@@ -208,12 +227,14 @@ Currently there are four types of polygons which can be added or removed from th
 * **Custom Polygon**<div><div style="float:left;">![custom_polygon_irregular][custom_polygon_irregular]</div><div>You define a custom polygon by defining a `closed path of points` in **clockwise** order, and this polygon will be places at each of the defined `relative to` points.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
 
 [custom_polygon_circle]: /images/features/custom_polygon_circle.png "Circle"
+[custom_polygon_regular]: /images/features/custom_polygon_regular.png "Regular Polygon"
 [custom_polygon_superellipse]: /images/features/custom_polygon_superellipse.png "Superellipse"
 [custom_polygon_rectangle]: /images/features/custom_polygon_rectangle.png "Rectangle"
 [custom_polygon_rounded_rectangle]: /images/features/custom_polygon_rounded_rectangle.png "Rounded Rectangle"
 [custom_polygon_irregular]: /images/features/custom_polygon_irregular.png "Irregular Polygon"
 <style type="text/css">
   img[alt=custom_polygon_circle],
+  img[alt=custom_polygon_regular],
   img[alt=custom_polygon_superellipse],
   img[alt=custom_polygon_rectangle],
   img[alt=custom_polygon_rounded_rectangle],
