@@ -121,13 +121,12 @@ There are currently 4 different stabilizer cutouts which you can choose from.
 
 ## Separate Stabilizers
 
-<div><div style="float:left;">![stab_separate][stab_separate]</div><div>The Cherry + Costar and Cherry Only stabilizer cutouts are normally joined to the switch cutout by a channel, so the stabilizer and the switch are one opening.  Turn on <b>Separate Stabilizers</b> to cut each stabilizer housing on its own instead, with its side notch on both sides, leaving plate material between the stabilizer and the switch.  The Costar and Alps cutouts are always separate, so this option is only shown for the two Cherry cutouts.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
+<div><div style="float:left;"><img src="/images/features/stab_separate.png" alt="stab_separate" title="Separate Cherry stabilizers"></div><div>The Cherry + Costar and Cherry Only stabilizer cutouts are normally joined to the switch cutout by a channel, so the stabilizer and the switch are one opening.  Turn on <b>Separate Stabilizers</b> to cut each stabilizer housing on its own instead, with its side notch on both sides, leaving plate material between the stabilizer and the switch.  The Costar and Alps cutouts are always separate, so this option is only shown for the two Cherry cutouts.</div></div><div style="clear:both;height:1px;">&nbsp;</div>
 
 The material left between the switch and the stabilizer is thin: for 2u to 2.75u keys it is about 0.7mm at the stabilizer's side notch with the Classic MX and MX Openable cutouts, so check that your fabricator can cut it in your plate material.  The MX + Alps and Alps switch cutouts are wide enough there that a separate stabilizer would touch them, so 2u to 2.75u keys with those cutouts keep the joined cutout; longer keys are separate.
 
 This option can also be set in the [Plate Layout](#plate-layout) by adding `{"connected-stabs": false}` as the first item in the layout.
 
-[stab_separate]: /images/features/stab_separate.png "Separate Cherry stabilizers"
 <style type="text/css">
   img[alt=stab_separate] {
     width: 150px;

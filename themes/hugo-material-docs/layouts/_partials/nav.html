@@ -1,0 +1,16 @@
+{{ $currentNode := . }}
+
+{{ range .Site.Menus.main.ByWeight }}
+<li>
+  {{ if .HasChildren }}
+    <span class="section">{{ .Name | title }}</span>
+    <ul>
+      {{ range .Children }}
+        {{ partial "nav_link" (dict "page" $currentNode "entry" .) }}
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ partial "nav_link" (dict "page" $currentNode "entry" .) }}
+  {{ end }}
+</li>
+{{ end }}

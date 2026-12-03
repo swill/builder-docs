@@ -1,11 +1,15 @@
-baseurl = "http://builder-docs.swillkb.com/"
-languageCode = "en-us"
+baseURL = "http://builder-docs.swillkb.com/"
+locale = "en-US"
 title = "Documentation - builder.swillkb.com"
 theme = "hugo-material-docs"
-metadataformat = "yaml"
-canonifyurls = true
-# Enable Google Analytics by entering your tracking id
-googleAnalytics = ""
+canonifyURLs = true
+
+# Only the home page and regular pages are used; skip taxonomy/section pages
+disableKinds = ["taxonomy", "term", "section"]
+
+# Enable Google Analytics by entering your measurement id (G-XXXXXXXXXX)
+[services.googleAnalytics]
+	ID = ""
 
 [params]
 	# General information
@@ -40,7 +44,7 @@ googleAnalytics = ""
     	code = "Ubuntu Mono"
 
 
-[social]
+[params.social]
 	twitter = "swillops"
 	github  = "swill"
 
@@ -76,8 +80,13 @@ googleAnalytics = ""
 	weight = 1000
 
 
-[blackfriday]
-	smartypants	= true
-	fractions = true
-	smartDashes = true
-	plainIDAnchors = true
+# Content contains inline HTML (links with target="_blank", etc.)
+[markup.goldmark.renderer]
+	unsafe = true
+
+# Keep heading anchors identical to the old Blackfriday ones (e.g. #builder-swillkb-com)
+[markup.goldmark.parser]
+	autoHeadingIDType = "blackfriday"
+
+[markup.goldmark.extensions.typographer]
+	disable = false
