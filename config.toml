@@ -1,4 +1,4 @@
-baseURL = "http://builder-docs.swillkb.com/"
+baseURL = "https://builder-docs.swillkb.com/"
 locale = "en-US"
 title = "Documentation - builder.swillkb.com"
 theme = "hugo-material-docs"
@@ -51,7 +51,7 @@ disableKinds = ["taxonomy", "term", "section"]
 
 [[menu.main]]
 	name   = "Introduction"
-	url    = "http://builder-docs.swillkb.com/"
+	url    = "/"
 	weight = 1
 
 [[menu.main]]
